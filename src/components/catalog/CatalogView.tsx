@@ -255,9 +255,12 @@ export default function CatalogView({
 
       {data.rentEnabled && <ModeSwitch mode={state.mode} onMode={setMode} />}
 
-      {/* Mobile category pill row, sticky under the site header */}
-      <div className="sticky top-14 z-30 -mx-5 mb-4 border-b border-border bg-bg/95 px-5 py-2.5 backdrop-blur lg:hidden">
-        <div className="flex gap-2 overflow-x-auto">
+      {/* Mobile category pill row, sticky under the site header. top-[69px] is
+          the header's height on phones (py-3 + the 44px burger + 1px border),
+          so the row stops right below it instead of sliding under it. The
+          pills scroll to the screen edge (-mx-5 px-5) with no scrollbar. */}
+      <div className="sticky top-[69px] z-30 -mx-5 mb-5 border-b border-border bg-bg/95 py-3 backdrop-blur lg:hidden">
+        <div className="no-scrollbar flex scroll-px-5 gap-2.5 overflow-x-auto px-5">
           <PillButton
             href={catalogHref({ ...state, cats: [] })}
             active={state.cats.length === 0}
